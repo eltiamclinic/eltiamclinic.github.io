@@ -108,7 +108,7 @@ h1{font-size:38px}h2{font-size:24px}section{padding:40px 0}
 <text x="180" y="170" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="4" fill="var(--mute)">ELTIAM PHYSIOTHERAPY</text></svg>
 <h1 class="sr">فیزیوتراپی التیام</h1>
 <p>کلینیک تخصصی فیزیوتراپی در بابل<br>«نام ما، رسالت ماست. التیامِ دردهای شما، هدفِ هر روزِ ماست.»</p>
-<div class="hl"><a href="#gallery"><b>🏢</b>کلینیک ما</a><a href="#process"><b>🩺</b>روند درمان</a><a href="#faq"><b>💬</b>سؤالات شما</a><a href="#tips"><b>🏋️</b>تمرین روزانه</a></div>
+<div class="hl" id="sthl"><!--sthl--><button type="button" class="stb today" data-i="0"><b><img src="img/st/st-today-c.webp" alt="" loading="lazy" decoding="async"></b>استوری امروز</button><button type="button" class="stb" data-i="1"><b><img src="img/st/st-satisfaction-c.webp" alt="" loading="lazy" decoding="async"></b>رضایت شما</button><button type="button" class="stb" data-i="2"><b><img src="img/st/st-process-c.webp" alt="" loading="lazy" decoding="async"></b>روند درمان</button><button type="button" class="stb" data-i="3"><b><img src="img/st/st-clinic-c.webp" alt="" loading="lazy" decoding="async"></b>کلینیک ما</button><button type="button" class="stb" data-i="4"><b><img src="img/st/st-exercise-c.webp" alt="" loading="lazy" decoding="async"></b>تمرین روزانه</button><button type="button" class="stb" data-i="5"><b><img src="img/st/st-faq-c.webp" alt="" loading="lazy" decoding="async"></b>سوالات شما</button><button type="button" class="stb" data-i="6"><b><img src="img/st/st-address-c.webp" alt="" loading="lazy" decoding="async"></b>آدرس ما</button><button type="button" class="stb" data-i="7"><b><img src="img/st/st-booking-c.webp" alt="" loading="lazy" decoding="async"></b>نوبت دهی</button><!--/sthl--></div>
 <div class="perks"><!--c:perks--><span class="perk">✓ ارزیابی اولیه رایگان</span><span class="perk">✓ طرف قرارداد با همهٔ بیمه‌ها</span><span class="perk">✓ مجهز به جدیدترین دستگاه‌ها</span><!--/c:perks--></div>
 <a class="btn" href="#book">دریافت نوبت</a><a class="btn alt" href="https://ble.ir/Eltiambabol1405_bot" target="_blank" rel="noopener">دریافت نوبت از طریق ربات بله</a><button class="btn alt" id="inst" hidden type="button">نصب اپ روی گوشی</button><p id="ios" class="note" hidden style="text-align:center">برای نصب: دکمه اشتراک‌گذاری مرورگر را بزنید و «Add to Home Screen» را انتخاب کنید.</p>
 <a class="btn alt" href="#services">خدمات ما</a>
@@ -446,5 +446,57 @@ document.addEventListener('click',function(e){var c=e.target.closest('.team');if
 m.onclick=function(e){if(e.target===m)hide(true)};
 q('[data-k=c]').onclick=function(e){e.preventDefault();hide(true)};
 q('[data-k=b]').onclick=function(e){e.preventDefault();hide(true);setTimeout(function(){var b=document.getElementById('book');if(b)b.scrollIntoView({behavior:'smooth'})},120)};
-addEventListener('popstate',function(){if(op){op=false;hide(false)}});})();</script><!--/tsd--><!--totop--><style>#totop{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;width:48px;height:48px;border:0;border-radius:50%;background:var(--brand);color:var(--onbrand);font:700 22px/48px Vazirmatn,sans-serif;box-shadow:0 5px 0 rgba(10,25,90,.55),0 12px 22px -8px rgba(20,46,156,.7);cursor:pointer;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}#totop.on{opacity:1;transform:none;pointer-events:auto}#totop:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(10,25,90,.55)}</style><button id="totop" type="button" aria-label="برو بالا">↑</button><script>(function(){var b=document.getElementById('totop');function f(){b.classList.toggle('on',scrollY>500)}addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})})})();</script><!--/totop--></body>
+addEventListener('popstate',function(){if(op){op=false;hide(false)}});})();</script><!--/tsd--><!--totop--><style>#totop{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;width:48px;height:48px;border:0;border-radius:50%;background:var(--brand);color:var(--onbrand);font:700 22px/48px Vazirmatn,sans-serif;box-shadow:0 5px 0 rgba(10,25,90,.55),0 12px 22px -8px rgba(20,46,156,.7);cursor:pointer;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}#totop.on{opacity:1;transform:none;pointer-events:auto}#totop:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(10,25,90,.55)}</style><button id="totop" type="button" aria-label="برو بالا">↑</button><script>(function(){var b=document.getElementById('totop');function f(){b.classList.toggle('on',scrollY>500)}addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})})})();</script><!--/totop--><!--st--><style>
+#sthl{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 6px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#sthl::-webkit-scrollbar{display:none}
+@media(min-width:760px){#sthl{justify-content:center}}
+.stb{flex:0 0 auto;background:none;border:0;padding:0;font:inherit;color:var(--ink);font-size:12px;font-weight:600;text-align:center;width:72px;cursor:pointer}
+.stb b{display:block;width:62px;height:62px;margin:0 auto 5px;border-radius:50%;padding:3px;background:conic-gradient(#2a7de1,#21c5b5,#7c5cff,#2a7de1)}
+.stb.today b{background:conic-gradient(#f58529,#dd2a7b,#8134af,#f58529)}
+.stb.seen b{background:#c9d3df}
+.stb img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);display:block;background:#eef3f9}
+#stv{position:fixed;inset:0;z-index:9999;background:#000;display:none;align-items:center;justify-content:center;touch-action:none}
+#stv.on{display:flex}
+#stv .box{position:relative;width:100%;height:100%;max-width:min(100vw,calc(100vh*9/16));background:#111;overflow:hidden}
+#stv .box img.fr{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#stv .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3;direction:rtl}
+#stv .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+#stv .bars i span{display:block;height:100%;width:0;background:#fff}
+#stv .hd{position:absolute;top:22px;right:12px;left:12px;display:flex;align-items:center;gap:8px;z-index:3;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);direction:rtl}
+#stv .hd img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+#stv .x{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+#stv .tap{position:absolute;top:70px;bottom:70px;width:50%;z-index:2}
+#stv .tap.l{left:0}#stv .tap.r{right:0}
+#stv .ft{position:absolute;bottom:16px;left:0;right:0;text-align:center;z-index:3}
+#stv .ft a{display:inline-block;background:rgba(255,255,255,.92);color:#123;border-radius:20px;padding:8px 16px;font-size:13px;font-weight:700;text-decoration:none}
+</style>
+<div id="stv" role="dialog" aria-label="استوری"><div class="box"><div class="bars"></div><div class="hd"><img alt=""><span class="tt"></span><button class="x" type="button" aria-label="بستن">×</button></div><img class="fr" alt=""><div class="tap l"></div><div class="tap r"></div><div class="ft"><a target="_blank" rel="noopener">دیدن در اینستاگرام</a></div></div></div>
+<script id="stdata" type="application/json">{"items": [{"t": "استوری امروز", "c": "img/st/st-today-c.webp", "f": ["img/st/st-today-1.webp", "img/st/st-today-2.webp", "img/st/st-today-3.webp"], "u": "https://www.instagram.com/stories/eltiam_phisiotherapy/", "date": "2026-11-28"}, {"t": "رضایت شما", "c": "img/st/st-satisfaction-c.webp", "f": ["img/st/st-satisfaction-1.webp", "img/st/st-satisfaction-2.webp"], "u": "https://www.instagram.com/stories/highlights/18085724521566061/"}, {"t": "روند درمان", "c": "img/st/st-process-c.webp", "f": ["img/st/st-process-1.webp"], "u": "https://www.instagram.com/stories/highlights/18039130400291935/"}, {"t": "کلینیک ما", "c": "img/st/st-clinic-c.webp", "f": ["img/st/st-clinic-1.webp", "img/st/st-clinic-2.webp", "img/st/st-clinic-3.webp", "img/st/st-clinic-4.webp", "img/st/st-clinic-5.webp", "img/st/st-clinic-6.webp", "img/st/st-clinic-7.webp"], "u": "https://www.instagram.com/stories/highlights/18081522127687125/"}, {"t": "تمرین روزانه", "c": "img/st/st-exercise-c.webp", "f": ["img/st/st-exercise-1.webp", "img/st/st-exercise-2.webp", "img/st/st-exercise-3.webp", "img/st/st-exercise-4.webp", "img/st/st-exercise-5.webp", "img/st/st-exercise-6.webp", "img/st/st-exercise-7.webp", "img/st/st-exercise-8.webp"], "u": "https://www.instagram.com/stories/highlights/18106625350995094/"}, {"t": "سوالات شما", "c": "img/st/st-faq-c.webp", "f": ["img/st/st-faq-1.webp", "img/st/st-faq-2.webp", "img/st/st-faq-3.webp", "img/st/st-faq-4.webp", "img/st/st-faq-5.webp", "img/st/st-faq-6.webp", "img/st/st-faq-7.webp", "img/st/st-faq-8.webp", "img/st/st-faq-9.webp"], "u": "https://www.instagram.com/stories/highlights/18025883708872779/"}, {"t": "آدرس ما", "c": "img/st/st-address-c.webp", "f": ["img/st/st-address-1.webp"], "u": "https://www.instagram.com/stories/highlights/17849944248426754/"}, {"t": "نوبت دهی", "c": "img/st/st-booking-c.webp", "f": ["img/st/st-booking-1.webp", "img/st/st-booking-2.webp"], "u": "https://www.instagram.com/stories/highlights/18165506725342457/"}], "td": "2026-11-28"}</script>
+<script>(function(){var D=JSON.parse(document.getElementById('stdata').textContent),I=D.items,v=document.getElementById('stv'),bars=v.querySelector('.bars'),fr=v.querySelector('img.fr'),hi=v.querySelector('.hd img'),tt=v.querySelector('.tt'),ln=v.querySelector('.ft a'),cur=0,k=0,t0=0,el=0,raf=0,paused=false,DUR=5000;
+var hl=document.getElementById('sthl');
+/* hide today's story if older than ~1 day */
+var td=hl.querySelector('.stb.today');if(td&&D.td){var d=new Date(D.td+'T00:00:00+03:30');if(Date.now()-d>2*864e5)td.remove();}
+var seen={};try{seen=JSON.parse(localStorage.eltSt||'{}')}catch(e){}
+function key(i){return I[i].t+'|'+I[i].f[I[i].f.length-1]}
+hl.querySelectorAll('.stb').forEach(function(b){var i=+b.dataset.i;if(seen[key(i)])b.classList.add('seen');b.onclick=function(){open(i)}});
+function pre(i,j){var a=I[i]&&I[i].f[j];if(a){var m=new Image();m.src=a}}
+function open(i){cur=i;k=0;v.classList.add('on');document.documentElement.style.overflow='hidden';show()}
+function close(){v.classList.remove('on');document.documentElement.style.overflow='';cancelAnimationFrame(raf)}
+function show(){var it=I[cur];bars.innerHTML=it.f.map(function(){return'<i><span></span></i>'}).join('');
+ [].forEach.call(bars.children,function(b,j){b.firstChild.style.width=j<k?'100%':'0'});
+ hi.src=it.c;tt.textContent=it.t;ln.href=it.u;fr.src=it.f[k];el=0;t0=performance.now();pre(cur,k+1);pre(cur+1,0);
+ seen[key(cur)]=1;try{localStorage.eltSt=JSON.stringify(seen)}catch(e){}var b=hl.querySelector('.stb[data-i="'+cur+'"]');if(b)b.classList.add('seen');
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function tick(now){if(!v.classList.contains('on'))return;if(!paused){el+=now-t0}t0=now;var p=Math.min(1,el/DUR),s=bars.children[k];if(s)s.firstChild.style.width=(p*100)+'%';if(p>=1)return next();raf=requestAnimationFrame(tick)}
+function next(){if(k<I[cur].f.length-1){k++;show()}else if(cur<I.length-1){cur++;k=0;show()}else close()}
+function prev(){if(k>0){k--;show()}else if(cur>0){cur--;k=I[cur].f.length-1;show()}else{k=0;show()}}
+v.querySelector('.x').onclick=close;
+/* RTL: left side = next, right side = previous */
+v.querySelector('.tap.l').onclick=next;v.querySelector('.tap.r').onclick=prev;
+var sy=0,sx=0;v.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;sx=e.touches[0].clientX;paused=true},{passive:true});
+v.addEventListener('touchend',function(e){paused=false;var dy=e.changedTouches[0].clientY-sy,dx=e.changedTouches[0].clientX-sx;if(dy>90&&Math.abs(dx)<60)close();else if(Math.abs(dx)>70){if(dx>0){if(cur<I.length-1){cur++;k=0;show()}else close()}else if(cur>0){cur--;k=0;show()}}},{passive:true});
+v.addEventListener('mousedown',function(){paused=true});v.addEventListener('mouseup',function(){paused=false});
+document.addEventListener('keydown',function(e){if(!v.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')next();if(e.key==='ArrowRight')prev()});
+})();</script><!--/st-->
+</body>
 </html>
