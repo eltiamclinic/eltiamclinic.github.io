@@ -518,10 +518,10 @@ document.addEventListener('keydown',function(e){if(!v.classList.contains('on'))r
 </style>
 <div id="cms" role="dialog" aria-label="نظرات"><div class="sh"><div class="h"><span class="ti">نظرات</span><button type="button" aria-label="بستن">×</button></div><div class="ls"></div><form><input name="n" maxlength="40" placeholder="نام شما" required><textarea name="t" maxlength="500" placeholder="نظرتان را بنویسید…" required></textarea><button class="sb" type="submit">ارسال نظر</button><div class="ok"></div></form></div></div>
 <script>(function(){var API='https://eltiam-bot.eltiam.workers.dev',C=null,cur=null,M=document.getElementById('cms'),ls=M.querySelector('.ls'),ti=M.querySelector('.ti'),f=M.querySelector('form'),ok=M.querySelector('.ok'),stv=document.getElementById('stv');
-function load(){return C?Promise.resolve(C):fetch(API+'/comments').then(function(r){return r.json()}).then(function(d){C=d;badges();return d}).catch(function(){return{}})}
+function load(f){return C&&!f?Promise.resolve(C):fetch(API+'/comments?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){C=d;badges();return d}).catch(function(){return{}})}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function render(){var L=(C&&C[cur.k])||[];ls.innerHTML=L.length?L.map(function(c){return'<div class="c"><b>'+esc(c.n)+'</b>'+esc(c.t)+'</div>'}).join(''):'<div class="e">هنوز نظری ثبت نشده؛ اولین نفر باشید.</div>'}
-function open(k,title){cur={k:k,title:title};ti.textContent='نظرات · '+title;ok.textContent='';try{f.n.value=localStorage.eltNm||''}catch(e){}ls.innerHTML='<div class="e">…</div>';M.classList.add('on');if(stv&&stv.classList.contains('on'))stv.dispatchEvent(new Event('mousedown'));load().then(render)}
+function open(k,title){cur={k:k,title:title};ti.textContent='نظرات · '+title;ok.textContent='';try{f.n.value=localStorage.eltNm||''}catch(e){}ls.innerHTML='<div class="e">…</div>';M.classList.add('on');if(stv&&stv.classList.contains('on'))stv.dispatchEvent(new Event('mousedown'));if(C)render();load(1).then(render)}
 function close(){M.classList.remove('on');if(stv&&stv.classList.contains('on'))stv.dispatchEvent(new Event('mouseup'))}
 M.querySelector('.h button').onclick=close;M.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')close()});M.addEventListener('click',function(e){if(e.target===M)close()});
 f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('.sb');b.disabled=true;ok.textContent='در حال ارسال…';try{localStorage.eltNm=f.n.value}catch(x){}
@@ -530,9 +530,11 @@ fetch(API+'/web-comment',{method:'POST',headers:{'content-type':'application/jso
 if(stv){var ft=stv.querySelector('.ft'),tt=stv.querySelector('.tt'),td='';try{td=JSON.parse(document.getElementById('stdata').textContent).td||''}catch(e){}
 var cb=document.createElement('button');cb.type='button';cb.className='cmb';cb.textContent='💬 نظر بدهید';ft.appendChild(cb);
 ['touchstart','touchend','mousedown','mouseup'].forEach(function(ev){cb.addEventListener(ev,function(e){e.stopPropagation()},{passive:true})});
-cb.onclick=function(e){e.stopPropagation();var t=tt.textContent;open('st:'+t+(t==='استوری امروز'?':'+td:''),t)}}
+function sk(){var t=tt.textContent;return'st:'+t+(t==='استوری امروز'?':'+td:'')}
+function cnt(){var n=(C&&C[sk()]||[]).length;cb.textContent=n?'💬 '+n.toLocaleString('fa-IR')+' نظر':'💬 نظر بدهید'}new MutationObserver(cnt).observe(tt,{childList:true,characterData:true,subtree:true});window.eltCnt=cnt;
+cb.onclick=function(e){e.stopPropagation();open(sk(),tt.textContent)}}
 /* post cards */
-function badges(){document.querySelectorAll('.igc').forEach(function(a){var m=a.href.match(/\/(?:reel|p)\/([^\/?]+)/);if(!m)return;var k='ig:'+m[1],s=a.querySelector('.igcm');if(!s){s=document.createElement('span');s.className='igcm';s.dataset.k=k;a.appendChild(s)}var n=(C&&C[k]||[]).length;s.textContent=n?'💬 '+n.toLocaleString('fa-IR'):'💬'})}
+function badges(){if(window.eltCnt)eltCnt();document.querySelectorAll('.igc').forEach(function(a){var m=a.href.match(/\/(?:reel|p)\/([^\/?]+)/);if(!m)return;var k='ig:'+m[1],s=a.querySelector('.igcm');if(!s){s=document.createElement('span');s.className='igcm';s.dataset.k=k;a.appendChild(s)}var n=(C&&C[k]||[]).length;s.textContent=n?'💬 '+n.toLocaleString('fa-IR'):'💬'})}
 badges();
 document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.igcm');if(!s)return;e.preventDefault();e.stopPropagation();var a=s.closest('.igc'),t=(a.querySelector('.igt')||{}).textContent||'پست';open(s.dataset.k,t)},true);
 if('requestIdleCallback'in window)requestIdleCallback(load);else setTimeout(load,2500);
