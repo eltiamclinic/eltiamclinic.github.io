@@ -246,7 +246,7 @@ try{navigator.clipboard.writeText(m).then(function(){alert('کپی شد؛ می�
 });
 })();
 </script>
-<nav id="tab"><a href="#top"><b>🏠</b>خانه</a><a href="#services"><b>🩺</b>خدمات</a><a href="#team"><b>👩‍⚕️</b>درمانگران</a><a class="hot" href="#book"><b>📅</b>نوبت</a><a href="tel:09966567674"><b>📞</b>تماس</a></nav>
+<nav id="tab"><a href="#top"><b>🏠</b>خانه</a><a href="#services"><b>🩺</b>خدمات</a><a href="#team"><b>👩‍⚕️</b>درمانگران</a><a href="#reviews"><b>💬</b>نظرات</a><a class="hot" href="#book"><b>📅</b>نوبت</a><a href="tel:09966567674"><b>📞</b>تماس</a></nav>
 <script>
 function init3d(){
 var cv=document.getElementById('c3d');
@@ -518,8 +518,8 @@ document.addEventListener('keydown',function(e){if(!v.classList.contains('on'))r
 #stv .scm{position:absolute;left:12px;right:12px;bottom:64px;z-index:3;display:flex;flex-direction:column;gap:6px;pointer-events:none;direction:rtl}
 #stv .scm div{align-self:flex-start;max-width:85%;background:rgba(0,0,0,.55);color:#fff;border-radius:14px;padding:6px 10px;font-size:.8rem;line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #stv .scm b{font-size:.72rem;color:#9fd0ff;margin-left:6px}
-#igcl{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}#igcl:empty{display:none}#igcl h3{font-size:.95rem;margin:4px 0 0;text-align:center}
-#igcl .c{background:#fff;border-radius:14px;padding:8px 12px;font-size:.88rem;line-height:1.7;box-shadow:0 4px 14px -8px rgba(20,46,156,.4)}#igcl .c b{display:block;font-size:.78rem;color:#2a4cc0}#igcl .c i{font-style:normal;color:#789;font-size:.75rem}
+#rvw:empty{display:none}#rvw .rvon{font-style:normal;font-weight:400;opacity:.7;font-size:.85em}
+#tab a{font-size:10.5px}
 </style>
 <div id="cms" role="dialog" aria-label="نظرات"><div class="sh"><div class="h"><span class="ti">نظرات</span><button type="button" aria-label="بستن">×</button></div><div class="ls"></div><form><input name="n" maxlength="40" placeholder="نام شما" required><textarea name="t" maxlength="500" placeholder="نظرتان را بنویسید…" required></textarea><button class="sb" type="submit">ارسال نظر</button><div class="ok"></div></form></div></div>
 <script>(function(){var API='https://eltiam-bot.eltiam.workers.dev',C=null,cur=null,M=document.getElementById('cms'),ls=M.querySelector('.ls'),ti=M.querySelector('.ti'),f=M.querySelector('form'),ok=M.querySelector('.ok'),stv=document.getElementById('stv');
@@ -535,14 +535,14 @@ fetch(API+'/web-comment',{method:'POST',headers:{'content-type':'application/jso
 if(stv){var ft=stv.querySelector('.ft'),tt=stv.querySelector('.tt'),td='';try{td=JSON.parse(document.getElementById('stdata').textContent).td||''}catch(e){}
 var cb=document.createElement('button');cb.type='button';cb.className='cmb';cb.textContent='💬 نظر بدهید';ft.appendChild(cb);
 ['touchstart','touchend','mousedown','mouseup'].forEach(function(ev){cb.addEventListener(ev,function(e){e.stopPropagation()},{passive:true})});
-function sk(){var t=tt.textContent;return'st:'+t+(t==='استوری امروز'?':'+td:'')}
+var frm=stv.querySelector('img.fr');function sk(){var f=(frm.getAttribute('src')||'').split('/').pop().split('?')[0];return'st:'+tt.textContent+':'+f}
 var scm=document.createElement('div');scm.className='scm';stv.querySelector('.box').appendChild(scm);
 function cnt(){var L=(C&&C[sk()]||[]),n=L.length;cb.textContent=n?'💬 '+n.toLocaleString('fa-IR')+' نظر':'💬 نظر بدهید';scm.innerHTML=L.slice(-2).map(function(c){return'<div><b>'+esc(c.n)+'</b>'+esc(c.t)+'</div>'}).join('')}
-new MutationObserver(cnt).observe(tt,{childList:true,characterData:true,subtree:true});window.eltCnt=cnt;
+new MutationObserver(cnt).observe(tt,{childList:true,characterData:true,subtree:true});new MutationObserver(cnt).observe(frm,{attributes:true,attributeFilter:['src']});window.eltCnt=cnt;
 cb.onclick=function(e){e.stopPropagation();open(sk(),tt.textContent)}}
 /* post cards */
-function recent(){var w=document.querySelector('#insta .igw');if(!w)return;var box=document.getElementById('igcl');if(!box){box=document.createElement('div');box.id='igcl';w.parentNode.insertBefore(box,w.nextSibling)}var A=[];for(var k in (C||{}))C[k].forEach(function(c){A.push({k:k,n:c.n,t:c.t,ts:c.ts})});A.sort(function(a,b){return b.ts-a.ts});
-box.innerHTML=A.length?'<h3>💬 آخرین نظرهای شما</h3>'+A.slice(0,4).map(function(c){var on=c.k.indexOf('ig:')===0?'پست':'استوری «'+c.k.slice(3).split(':')[0]+'»';if(c.k.indexOf('ig:')===0){var a=document.querySelector('.igc[href*="'+c.k.slice(3)+'"] .igt');if(a)on='پست «'+a.textContent+'»'}return'<div class="c"><b>'+esc(c.n)+' <i>دربارهٔ '+esc(on)+'</i></b>'+esc(c.t)+'</div>'}).join(''):''}
+function recent(){var rv=document.getElementById('reviews');if(!rv)return;var box=document.getElementById('rvw');if(!box){box=document.createElement('div');box.id='rvw';rv.appendChild(box)}var A=[];for(var k in (C||{}))C[k].forEach(function(c){A.push({k:k,n:c.n,t:c.t,ts:c.ts})});A.sort(function(a,b){return b.ts-a.ts});
+box.innerHTML=A.slice(0,12).map(function(c){var on;if(c.k.indexOf('ig:')===0){on='پست';var a=document.querySelector('.igc[href*="'+c.k.slice(3)+'"] .igt');if(a)on='پست «'+a.textContent+'»'}else on='استوری «'+c.k.slice(3).split(':')[0]+'»';return'<div class="quote"><p>«'+esc(c.t)+'»</p><span>'+esc(c.n)+' <i class="rvon">· دربارهٔ '+esc(on)+'</i></span></div>'}).join('')}
 function badges(){recent();if(window.eltCnt)eltCnt();document.querySelectorAll('.igc').forEach(function(a){var m=a.href.match(/\/(?:reel|p)\/([^\/?]+)/);if(!m)return;var k='ig:'+m[1],s=a.querySelector('.igcm');if(!s){s=document.createElement('span');s.className='igcm';s.dataset.k=k;a.appendChild(s)}var n=(C&&C[k]||[]).length;s.textContent=n?'💬 '+n.toLocaleString('fa-IR'):'💬'})}
 badges();
 document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.igcm');if(!s)return;e.preventDefault();e.stopPropagation();var a=s.closest('.igc'),t=(a.querySelector('.igt')||{}).textContent||'پست';open(s.dataset.k,t)},true);
